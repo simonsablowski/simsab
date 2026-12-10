@@ -305,55 +305,56 @@ h1, h2, h3 { text-wrap: balance; }
 
 .clients__label { color: var(--muted-2); }
 
-/*
- * Client logos: 8 per row (4 on tablets, 3 on phones, 2 on the smallest).
- * Every cell has the same size; each logo's width is set inline as a share
- * of the cell, so logos keep roughly equal areas at every width.
- */
-.logo-grid {
-	--columns: 8;
-	--column-gap: 24px;
-	/* At most 150px per logo, and always exactly --columns logos per row */
-	max-width: calc(var(--columns) * 150px + (var(--columns) - 1) * var(--column-gap));
-	margin: 0 auto;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 24px var(--column-gap);
-	padding-top: 8px;
+.marquee {
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-.logo-grid li {
-	flex: 0 0 calc((100% - (var(--columns) - 1) * var(--column-gap)) / var(--columns));
+.marquee__track {
+	display: flex;
+	width: max-content;
+	animation: marquee 120s linear infinite;
+}
+
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+.marquee__set {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	aspect-ratio: 129 / 48;
+	height: 40px;
 }
 
-.logo-grid img {
+/*
+ * Logos have roughly equal areas: each one's width (--w, set inline) comes
+ * from width = u * sqrt(ratio), with square logos capped in height and very
+ * wide ones limited in width. --logo-scale shrinks them on phones.
+ */
+.marquee img {
+	width: calc(var(--w) * var(--logo-scale, 1));
+	max-width: none;
 	height: auto;
-	max-height: 100%;
+	margin-right: 56px;
 	filter: grayscale(1);
 	opacity: 0.75;
 	transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
-.logo-grid img:hover {
+.marquee img:hover {
 	filter: none;
 	opacity: 1;
 }
 
-@media (max-width: 1040px) {
-	.logo-grid { --columns: 4; }
+@keyframes marquee {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
 }
 
-@media (max-width: 600px) {
-	.logo-grid { --columns: 3; --column-gap: 12px; }
-}
-
-@media (max-width: 360px) {
-	.logo-grid { --columns: 2; }
+@media (prefers-reduced-motion: reduce) {
+	.marquee { -webkit-mask-image: none; mask-image: none; }
+	.marquee__track { width: auto; animation: none; }
+	.marquee__set { flex-wrap: wrap; justify-content: center; row-gap: 24px; height: auto; }
+	.marquee__set--copy { display: none; }
 }
 
 /* Focus */
@@ -724,6 +725,9 @@ h1, h2, h3 { text-wrap: balance; }
 	.section-head { gap: 20px; margin-bottom: 48px; }
 
 	.clients__inner { padding: 32px 0 28px; }
+	.marquee { --logo-scale: 0.8; }
+	.marquee__set { height: 32px; }
+	.marquee img { margin-right: 40px; }
 
 	.stop { padding: 32px 0 0; }
 
