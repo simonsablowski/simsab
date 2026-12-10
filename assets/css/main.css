@@ -305,51 +305,55 @@ h1, h2, h3 { text-wrap: balance; }
 
 .clients__label { color: var(--muted-2); }
 
-.marquee {
-	overflow: hidden;
-	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee__track {
+/*
+ * Client logos: 8 per row (4 on tablets, 3 on phones, 2 on the smallest).
+ * Every cell has the same size; each logo's width is set inline as a share
+ * of the cell, so logos keep roughly equal areas at every width.
+ */
+.logo-grid {
+	--columns: 8;
+	--column-gap: 24px;
+	/* At most 150px per logo, and always exactly --columns logos per row */
+	max-width: calc(var(--columns) * 150px + (var(--columns) - 1) * var(--column-gap));
+	margin: 0 auto;
 	display: flex;
-	width: max-content;
-	animation: marquee 60s linear infinite;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 24px var(--column-gap);
+	padding-top: 8px;
 }
 
-.marquee:hover .marquee__track { animation-play-state: paused; }
-
-.marquee__set {
+.logo-grid li {
+	flex: 0 0 calc((100% - (var(--columns) - 1) * var(--column-gap)) / var(--columns));
 	display: flex;
 	align-items: center;
+	justify-content: center;
+	aspect-ratio: 129 / 48;
 }
 
-/* Logos are cropped to their visible edges: same height, natural width */
-.marquee img {
-	width: auto;
-	max-width: none;
-	height: 40px;
-	margin-right: 64px;
+.logo-grid img {
+	height: auto;
+	max-height: 100%;
 	filter: grayscale(1);
 	opacity: 0.75;
 	transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
-.marquee img:hover {
+.logo-grid img:hover {
 	filter: none;
 	opacity: 1;
 }
 
-@keyframes marquee {
-	from { transform: translateX(0); }
-	to { transform: translateX(-50%); }
+@media (max-width: 1040px) {
+	.logo-grid { --columns: 4; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.marquee { -webkit-mask-image: none; mask-image: none; }
-	.marquee__track { width: auto; animation: none; }
-	.marquee__set { flex-wrap: wrap; justify-content: center; row-gap: 16px; }
-	.marquee__set--copy { display: none; }
+@media (max-width: 600px) {
+	.logo-grid { --columns: 3; --column-gap: 12px; }
+}
+
+@media (max-width: 360px) {
+	.logo-grid { --columns: 2; }
 }
 
 /* Focus */
@@ -720,7 +724,6 @@ h1, h2, h3 { text-wrap: balance; }
 	.section-head { gap: 20px; margin-bottom: 48px; }
 
 	.clients__inner { padding: 32px 0 28px; }
-	.marquee img { height: 32px; margin-right: 44px; }
 
 	.stop { padding: 32px 0 0; }
 
