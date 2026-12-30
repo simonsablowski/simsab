@@ -672,26 +672,21 @@ h1, h2, h3 { text-wrap: balance; }
 .subpage .button:focus-visible { border-radius: 999px; }
 .subpage .cta :focus-visible { outline-color: var(--white); }
 
-.page-intro { padding-top: 64px; padding-bottom: 96px; }
+.subpage .display em { display: block; }
 
-.page-intro__inner {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 32px;
-}
+.contact--spaced { padding-top: var(--section-space); }
 
-.page-intro .display em { display: block; }
-.page-intro .intro { max-width: 760px; }
-
-.contact--spaced { padding-top: 96px; }
-
-/* Client engagements */
+/*
+ * Client engagements: the four columns of the focus section. The logo and the
+ * title share the first row, the dates and the texts the second one. Both rows
+ * are aligned at the baseline of their first line.
+ */
 
 .engagement {
 	display: grid;
-	grid-template-columns: 200px minmax(0, 1fr);
-	gap: 32px 64px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	align-items: baseline;
+	row-gap: 28px;
 }
 
 .engagement + .engagement {
@@ -700,10 +695,40 @@ h1, h2, h3 { text-wrap: balance; }
 	border-top: 1px solid var(--line);
 }
 
+.engagement > *,
+.engagement__columns > * { padding-right: 32px; }
+
+.engagement__logo { grid-area: 1 / 1; }
+.engagement .section-title { grid-area: 1 / 2 / auto / -1; }
+.engagement__meta { grid-area: 2 / 1; }
+.engagement__columns { grid-area: 2 / 2 / auto / -1; }
+
+.engagement__columns {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	row-gap: 24px;
+	padding-right: 0;
+}
+
 .engagement img,
 .logo-wall img {
 	width: calc(var(--w) * var(--logo-scale, 1));
 	height: auto;
+}
+
+/*
+ * --drop is the part of the logo below its text line. It moves the lettering
+ * onto the baseline of the title. The negative margins of the box keep tall
+ * logos from changing the distance to the title and the texts.
+ */
+.engagement__logo {
+	margin: -16px 0 -20px;
+	line-height: 0;
+}
+
+.engagement__logo img {
+	display: inline-block;
+	margin-bottom: calc(var(--drop) * var(--logo-scale, 1) * -1);
 }
 
 .engagement__meta {
@@ -711,23 +736,9 @@ h1, h2, h3 { text-wrap: balance; }
 	font-size: var(--fs-s);
 }
 
-.engagement__meta img { margin-bottom: 20px; }
-
 .engagement__period {
 	color: var(--ink);
 	font-weight: 700;
-}
-
-.engagement__body {
-	display: flex;
-	flex-direction: column;
-	gap: 28px;
-}
-
-.engagement__columns {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 24px 40px;
 }
 
 .engagement h3 {
@@ -740,11 +751,6 @@ h1, h2, h3 { text-wrap: balance; }
 
 .engagement__columns p { color: var(--text-soft); }
 
-.more-clients .intro {
-	max-width: 760px;
-	margin-top: 16px;
-}
-
 /* Static logo wall in the original colours */
 .logo-wall {
 	display: flex;
@@ -752,7 +758,6 @@ h1, h2, h3 { text-wrap: balance; }
 	align-items: center;
 	justify-content: space-evenly;
 	gap: 44px 40px;
-	margin-top: 64px;
 }
 
 /* For logos with a white background on the tinted section */
@@ -804,7 +809,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 1040px) {
 	.nav__links { display: none; }
 
-	.engagement { column-gap: 48px; }
+	.engagement { grid-template-columns: minmax(204px, 1fr) minmax(0, 3fr); }
 	.engagement__columns { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -841,18 +846,18 @@ h1, h2, h3 { text-wrap: balance; }
 	.timeline { gap: 40px; padding-left: 28px; }
 	.timeline li::before { left: -38px; }
 
-	.page-intro { padding-top: 40px; padding-bottom: 64px; }
-	.page-intro__inner { gap: 24px; }
-
-	.engagement { --logo-scale: 0.85; grid-template-columns: minmax(0, 1fr); }
+	.engagement { --logo-scale: 0.85; grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
 	.engagement + .engagement { margin-top: 48px; padding-top: 48px; }
-	.engagement__meta img { margin-bottom: 16px; }
-	.engagement__body { gap: 24px; }
+	.engagement .section-title,
+	.engagement > div { grid-area: auto; }
+	.engagement > *,
+	.engagement__columns > * { padding-right: 0; }
+	.engagement__logo { margin: 0 0 -8px; }
+	.engagement__logo img { margin-bottom: 0; }
 
-	.logo-wall { --logo-scale: 0.7; gap: 32px 28px; margin-top: 40px; }
+	.logo-wall { --logo-scale: 0.7; gap: 32px 28px; }
 
 	.contact { padding-bottom: 64px; }
-	.contact--spaced { padding-top: 64px; }
 	.cta { gap: 28px; }
 	.cta .buttons { flex-direction: column; align-items: stretch; width: 100%; }
 	.cta .button { justify-content: center; }
