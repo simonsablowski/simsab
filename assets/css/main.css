@@ -260,7 +260,8 @@ h1, h2, h3 { text-wrap: balance; }
  * the image, so it looks the same on all sides and at the rounded corners.
  */
 .portrait::after,
-.card::after {
+.card::after,
+.picture::after {
 	content: '';
 	position: absolute;
 	inset: 0;
@@ -763,6 +764,329 @@ h1, h2, h3 { text-wrap: balance; }
 /* For logos with a white background on the tinted section */
 .logo--multiply { mix-blend-mode: multiply; }
 
+/* Services and courses */
+
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.subpage) { scroll-behavior: smooth; }
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.subpage .display--inline em { display: inline; }
+
+.jump-cards {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+	width: 100%;
+	margin-top: 24px;
+}
+
+.jump-cards a {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 20px 24px;
+	border: 1px solid var(--line-strong);
+	border-radius: 24px;
+	background: var(--white);
+	color: var(--ink);
+	line-height: 1.4;
+	text-decoration: none;
+	transition: border-color 0.2s ease;
+}
+
+.jump-cards a:hover { border-color: var(--accent); }
+.jump-cards a:focus-visible { border-radius: 24px; }
+
+.jump-cards span {
+	color: var(--muted);
+	font-size: var(--fs-s);
+}
+
+.assessment {
+	display: flex;
+	flex-direction: column;
+	gap: 80px;
+}
+
+.assessment p,
+.detail dd,
+.service p { color: var(--text); }
+
+.assessment .card__meta,
+.service .card__meta { color: var(--accent); }
+
+.assessment__lead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 40px 72px;
+}
+
+.assessment__text {
+	flex: 1 1 480px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.assessment__text .buttons { margin-top: 12px; }
+
+.picture {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius);
+}
+
+/* Slightly enlarged, so that the outer edge of the drawing is cut off */
+.picture img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	background: #F0F0F0;
+	transform: scale(1.01);
+}
+
+.assessment__lead .picture {
+	flex: 0 1 480px;
+	min-width: 0;
+}
+
+.assessment h3:not(.section-title),
+.service h3,
+.stop h4 {
+	font-size: var(--fs-m);
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.assessment__steps h3 { margin-bottom: 40px; }
+.stop h4 { margin: 0; }
+
+/* Heading in the first of four columns, content in the other three */
+.detail {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	row-gap: 32px;
+	padding-top: 40px;
+	border-top: 1px solid var(--line);
+}
+
+.detail h3 { padding-right: 32px; }
+
+.detail dl,
+.detail > p { grid-column: 2 / -1; }
+
+.detail > p { max-width: 760px; }
+
+.detail dl {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	row-gap: 32px;
+	margin: 0;
+}
+
+.detail dl > div { padding-right: 32px; }
+
+.detail dt {
+	margin-bottom: 4px;
+	color: var(--accent);
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.detail dd { margin: 0; }
+
+.example {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 40px 64px;
+	padding: 48px;
+	border-radius: var(--radius);
+	background: var(--tint);
+}
+
+.example figcaption {
+	flex: 1 1 320px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.example .example__label {
+	color: var(--muted);
+	font-size: var(--fs-s);
+}
+
+.legend {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	color: var(--text);
+	font-size: var(--fs-s);
+	line-height: 1.4;
+}
+
+.legend li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.legend span {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	border-radius: 4px;
+}
+
+/* A table drawn as bars: the width of a bar is its share of the longest step */
+.chart {
+	--label: 120px;
+	flex: 2 1 460px;
+	min-width: 0;
+	display: block;
+	font-size: var(--fs-s);
+	line-height: 1.4;
+}
+
+.chart tbody {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.chart tbody tr {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.chart tbody th {
+	flex: 0 0 var(--label);
+	padding: 0 8px 0 0;
+	font-weight: 400;
+	text-align: left;
+}
+
+.chart .bar {
+	position: relative;
+	flex: none;
+	display: flex;
+	align-items: center;
+	width: calc((100% - var(--label) - 4px) * var(--days) / 8.5);
+	height: 34px;
+	padding: 0 8px;
+	border-radius: 6px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.chart .bar--working { padding: 0; }
+
+.bar--working { background: var(--accent-dark); }
+
+.bar--decision {
+	background: #8450BC;
+	color: var(--white);
+}
+
+.bar--meeting {
+	border: 1.5px solid #8450BC;
+	background: #DCCBEF;
+}
+
+.bar--busy {
+	border: 1.5px dashed #8450BC;
+	background: var(--white);
+}
+
+.courses {
+	background: var(--accent-dark);
+	color: var(--white);
+}
+
+.courses .intro,
+.courses__more p { color: #E4D9F0; }
+
+.courses__list,
+.courses__more,
+.services {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.course {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+	padding: 44px;
+	border-radius: var(--radius);
+	background: var(--white);
+	color: var(--text);
+}
+
+.course h3 { color: var(--ink); }
+
+.course dl {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 12px 24px;
+	margin: 0;
+}
+
+.course dt { color: var(--muted); }
+.course dd { margin: 0; }
+.course .course__dates { font-weight: 700; }
+.course .button { margin-top: auto; }
+
+.courses__more { margin-top: 48px; }
+
+.courses__more > div {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	padding-right: 44px;
+}
+
+.courses__more a,
+.courses__more a:hover { color: var(--white); }
+
+.courses__more a:hover { text-decoration: underline; }
+
+.subpage .courses__more a:focus-visible { outline-color: var(--white); }
+
+.services__title { margin-bottom: 56px; }
+
+.service {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	scroll-margin-top: 32px;
+}
+
+.service .picture {
+	width: 100%;
+	margin-bottom: 12px;
+}
+
 /* Legal notice and privacy policy */
 
 .legal {
@@ -811,6 +1135,14 @@ h1, h2, h3 { text-wrap: balance; }
 
 	.engagement { grid-template-columns: minmax(204px, 1fr) minmax(0, 3fr); }
 	.engagement__columns { grid-template-columns: minmax(0, 1fr); }
+
+	.jump-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+	.detail { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+	.detail dl,
+	.detail > p { grid-column: auto; }
+
+	.course { padding: 32px; }
 }
 
 /* Phones */
@@ -857,6 +1189,31 @@ h1, h2, h3 { text-wrap: balance; }
 
 	.logo-wall { --logo-scale: 0.7; gap: 32px 28px; }
 
+	.jump-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+
+	.assessment { gap: 56px; }
+	.assessment__text .buttons { flex-direction: column; align-items: stretch; }
+	.assessment__text .button { justify-content: center; }
+	.detail { padding-top: 32px; }
+	.detail dl { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+	.detail dl > div { padding-right: 0; }
+
+	.example { padding: 28px 20px; }
+	.example figcaption,
+	.chart { flex-basis: 100%; }
+	.chart { --label: 104px; }
+
+	.courses__list,
+	.courses__more,
+	.services { grid-template-columns: minmax(0, 1fr); }
+	.course { padding: 28px 24px; }
+	.course dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.course dd + dt { margin-top: 12px; }
+	.courses__more { gap: 32px; margin-top: 40px; }
+	.courses__more > div { padding-right: 0; }
+	.services { gap: 48px; }
+	.services__title { margin-bottom: 32px; }
+
 	.contact { padding-bottom: 64px; }
 	.cta { gap: 28px; }
 	.cta .buttons { flex-direction: column; align-items: stretch; width: 100%; }
@@ -870,6 +1227,9 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 400px) {
 	.site-header__inner { gap: 12px; }
 	.nav .button--small { height: 40px; padding: 0 16px; font-size: var(--fs-s); }
+
+	.chart { --label: 88px; }
+	.chart .bar { padding: 0 5px; }
 }
 
 @media (max-width: 340px) {
