@@ -1001,20 +1001,14 @@ h1, h2, h3 { text-wrap: balance; }
 
 .bar--working { background: var(--accent-dark); }
 
+/* Waiting for a decision is the key finding, so it has the strongest colour */
 .bar--decision {
 	background: #8450BC;
 	color: var(--white);
 }
 
-.bar--meeting {
-	border: 1.5px solid #8450BC;
-	background: #DCCBEF;
-}
-
-.bar--busy {
-	border: 1.5px dashed #8450BC;
-	background: var(--white);
-}
+.bar--meeting { background: #C9B2E4; }
+.bar--busy { background: #E3D7F1; }
 
 .courses {
 	background: var(--accent-dark);
